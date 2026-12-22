@@ -11,29 +11,39 @@ canonifyURLs = true
 [params]
 name = "José Silva"
 location = "Porto, Portugal"
-description = "Cloud Network Engineer. Automation Enthusiast. I design high-performance datacenter networks, integrate security, and streamline both deployments and ops with code."
+job_title = "Senior Cloud Network Engineer"
+employer = "Microsoft"
+description = "Senior Cloud Network Engineer at Microsoft. I design large-scale Azure and datacenter networks, automate how they are deployed and operated, and build the tools that let other engineers do the same."
 profile_image = "/images/profile.jpg"
 github = "https://github.com/SojeLavis"
 github_username = "sojelavis"
 linkedin = "https://www.linkedin.com/in/josesilv/"
 linkedin_username = "josesilv"
+credly = "https://www.credly.com/users/sojelavis"
+og_image = "images/og-card.png"
+
+[[params.experience]]
+company = "Microsoft"
+role = "Senior Cloud Network Engineer"
+period = "Dec 2025 - Present"
+description = "Lead the design and engineering of large-scale Azure and datacenter networks. Build network automation and internal tooling, including custom Django apps that let other teams automate their own work. Drive incident response and root-cause analysis on production networks, and mentor engineers across teams."
 
 [[params.experience]]
 company = "Microsoft"
 role = "Cloud Network Engineer II"
-period = "Jan 2023 - Present"
+period = "Jan 2023 - Dec 2025"
 description = "Focused on Azure Networking, IaaS, and network automation"
 
 [[params.experience]]
 company = "Microsoft"
 role = "Azure Networking Support Engineer"
-period = "Dec 2021 - Feb 2023"
+period = "Dec 2021 - Jan 2023"
 description = "Provided support for Azure infrastructure and networking services"
 
 [[params.experience]]
 company = "Axians Portugal (Vodafone PT)"
 role = "Senior Network Support Specialist"
-period = "Jun 2020 - Jan 2022"
+period = "Jun 2020 - Dec 2021"
 description = "Support to Field Service teams during implementations. Implemented and troubleshooted solutions and services."
 
 [[params.experience]]
@@ -88,13 +98,89 @@ date = "Apr 2022 - Apr 2023"
 title = "IT Service Management – AXELOS Global Best Practice"
 date = "Jun 2020 - Now"
 
-[[params.projects]]
-title = "TBD"
-description = "Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae."
-tech = "TypeScript, React, GraphQL, Docker"
-image = "/images/projects/django.png"
-link = "https://github.com/sojelavis"
+# "What I work with", first row. icon is a Devicon class (https://devicon.dev).
+[[params.tech]]
+name = "Azure"
+icon = "devicon-azure-plain"
 
+[[params.tech]]
+name = "AWS"
+icon = "devicon-amazonwebservices-plain-wordmark"
+
+[[params.tech]]
+name = "Linux"
+icon = "devicon-linux-plain"
+
+[[params.tech]]
+name = "Bash"
+icon = "devicon-bash-plain"
+
+[[params.tech]]
+name = "PowerShell"
+icon = "devicon-powershell-plain"
+
+[[params.tech]]
+name = "Python"
+icon = "devicon-python-plain"
+
+[[params.tech]]
+name = "Django"
+icon = "devicon-django-plain"
+
+[[params.tech]]
+name = "Terraform"
+icon = "devicon-terraform-plain"
+
+[[params.tech]]
+name = "Ansible"
+icon = "devicon-ansible-plain"
+
+[[params.tech]]
+name = "Docker"
+icon = "devicon-docker-plain"
+
+[[params.tech]]
+name = "Git"
+icon = "devicon-git-plain"
+
+[[params.tech]]
+name = "GitHub"
+icon = "devicon-github-original"
+
+[[params.tech]]
+name = "Grafana"
+icon = "devicon-grafana-plain"
+
+# "What I work with", second row. icon is a file under static/.
+[[params.ai_tools]]
+name = "OpenAI"
+icon = "images/ai/openai.svg"
+
+[[params.ai_tools]]
+name = "Gemini"
+icon = "images/ai/gemini.svg"
+
+[[params.ai_tools]]
+name = "Anthropic"
+icon = "images/ai/anthropic.svg"
+
+[[params.ai_tools]]
+name = "Deepseek"
+icon = "images/ai/deepseek.svg"
+
+[[params.ai_tools]]
+name = "DALL-E"
+icon = "images/ai/dalle.png"
+
+# Projects: the section only shows when at least one project is listed here.
+# To bring it back, add an entry like the one below and a "Projects" menu item
+# with url = "#projects".
+# [[params.projects]]
+# title = "Project name"
+# description = "One or two sentences on what it does and who uses it."
+# tech = "Python, Django, Azure"
+# image = "images/projects/name.png"
+# link = "https://github.com/SojeLavis/repo"
 
 [menu]
   [[menu.main]]
@@ -109,7 +195,3 @@ link = "https://github.com/sojelavis"
     name = "Experience"
     url = "#experience"
     weight = 2
-  [[menu.main]]
-    name = "Projects"
-    url = "#projects"
-    weight = 3

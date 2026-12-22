@@ -5,11 +5,49 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} - {{ .Site.Title }}{{ end }}</title>
         
-        <!-- Favicon here-->
-        <link rel="apple-touch-icon" sizes="180x180" href="{{ .Site.BaseURL }}favicon_io/apple-touch-icon.png">
-        <link rel="icon" type="image/png" sizes="32x32" href="{{ .Site.BaseURL }}favicon_io/favicon-32x32.png">
-        <link rel="icon" type="image/png" sizes="16x16" href="{{ .Site.BaseURL }}favicon_io/favicon-16x16.png">
-        <link rel="manifest" href="{{ .Site.BaseURL }}favicon_io/site.webmanifest">        
+        <!-- Search and link previews (LinkedIn, Slack, Teams, X) -->
+        {{ $title := cond .IsHome .Site.Title (printf "%s - %s" .Title .Site.Title) }}
+        {{ $desc := .Site.Params.description }}
+        <meta name="description" content="{{ $desc }}">
+        <meta name="author" content="{{ .Site.Params.name }}">
+        <link rel="canonical" href="{{ .Permalink }}">
+        <meta property="og:type" content="profile">
+        <meta property="og:site_name" content="{{ .Site.Params.name }}">
+        <meta property="og:title" content="{{ $title }}">
+        <meta property="og:description" content="{{ $desc }}">
+        <meta property="og:url" content="{{ .Permalink }}">
+        {{ with .Site.Params.og_image }}
+        <meta property="og:image" content="{{ . | absURL }}">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta name="twitter:card" content="summary_large_image">
+        {{ end }}
+        {{ if .IsHome }}
+        <script type="application/ld+json">{{ dict
+            "@context" "https://schema.org"
+            "@type" "Person"
+            "name" .Site.Params.name
+            "jobTitle" .Site.Params.job_title
+            "description" $desc
+            "url" .Permalink
+            "worksFor" (dict "@type" "Organization" "name" .Site.Params.employer)
+            "address" (dict "@type" "PostalAddress" "addressLocality" .Site.Params.location)
+            "sameAs" (slice .Site.Params.github .Site.Params.linkedin .Site.Params.credly)
+            | jsonify | safeJS }}</script>
+        {{ end }}
+
+        <link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
+
+        <!-- Google tag (gtag.js) -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-C0RTF18BT4"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-C0RTF18BT4');
+        </script>
+
+        <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
         <link rel="preload" href="https://cdn.tailwindcss.com" as="script">
         <link rel="preload" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" as="style">
         
@@ -18,7 +56,10 @@
             html, body {
                 background-color: #121212;
                 color: #f3f4f6;
-            }            
+            }
+            body {
+                font-family: 'Space Grotesk', sans-serif;
+            }
             .border {
                 border-color: #374151;
             }            

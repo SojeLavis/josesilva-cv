@@ -1,1 +1,5 @@
 .DS_Store
+# Hugo build output; GitHub Actions rebuilds it on every push
+public/
+resources/_gen/
+.hugo_build.lock
