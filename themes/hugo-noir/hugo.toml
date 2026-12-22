@@ -26,7 +26,7 @@ og_image = "images/og-card.png"
 company = "Microsoft"
 role = "Senior Cloud Network Engineer"
 period = "Dec 2025 - Present"
-description = "Lead the design and engineering of large-scale Azure and datacenter networks. Build network automation and internal tooling, including custom Django apps that let other teams automate their own work. Drive incident response and root-cause analysis on production networks, and mentor engineers across teams."
+description = "Lead the design and engineering of large-scale Azure and datacenter networks. Build network automation and internal tooling that lets other teams automate their own work. Drive incident response and root-cause analysis on production networks, and mentor engineers across teams."
 
 [[params.experience]]
 company = "Microsoft"
